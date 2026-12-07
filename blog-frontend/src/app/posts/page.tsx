@@ -15,69 +15,71 @@ async function PostList({ searchParams }: { searchParams: SearchParams }) {
   const { page, category, tag } = await searchParams;
   const pageNum = Math.max(Number(page) || 0, 0);
 
+  let data;
   try {
-    const data = await getPosts({ page: pageNum, size: 10, category, tag });
-    return (
-      <>
-        {(category || tag) && (
-          <p className="mb-4 text-sm text-muted">
-            Filtrando por {category ? `categoria "${category}"` : `tag "#${tag}"`} ·{" "}
-            <Link href="/posts" className="text-accent hover:underline">limpar</Link>
-          </p>
-        )}
-        {data.content.length ? (
-          <div className="space-y-4">
-            {data.content.map((p) => (
-              <PostCard key={p.id} post={p} />
-            ))}
-          </div>
-        ) : (
-          <p className="text-muted">Nenhum post encontrado.</p>
-        )}
-        <Pagination page={data.page} totalPages={data.totalPages} query={{ category, tag }} />
-      </>
-    );
+    data = await getPosts({ page: pageNum, size: 10, category, tag });
   } catch (e) {
     return <ApiErrorMessage error={e} />;
   }
+  return (
+    <>
+      {(category || tag) && (
+        <p className="mb-4 text-sm text-muted">
+          Filtrando por {category ? `categoria "${category}"` : `tag "#${tag}"`} ·{" "}
+          <Link href="/posts" className="text-accent-text hover:underline">limpar</Link>
+        </p>
+      )}
+      {data.content.length ? (
+        <div className="space-y-4">
+          {data.content.map((p) => (
+            <PostCard key={p.id} post={p} />
+          ))}
+        </div>
+      ) : (
+        <p className="text-muted">Nenhum post encontrado.</p>
+      )}
+      <Pagination page={data.page} totalPages={data.totalPages} query={{ category, tag }} />
+    </>
+  );
 }
 
 async function Sidebar() {
+  let categories, tags;
   try {
-    const [categories, tags] = await Promise.all([getCategories(), getTags()]);
-    return (
-      <div className="space-y-8 text-sm">
-        {categories.length > 0 && (
-          <div>
-            <h3 className="mb-2 font-semibold">Categorias</h3>
-            <ul className="space-y-1">
-              {categories.map((c) => (
-                <li key={c.slug}>
-                  <Link href={`/posts?category=${c.slug}`} className="text-muted hover:text-foreground">
-                    {c.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-        {tags.length > 0 && (
-          <div>
-            <h3 className="mb-2 font-semibold">Tags</h3>
-            <div className="flex flex-wrap gap-2">
-              {tags.map((t) => (
-                <Link key={t} href={`/posts?tag=${t}`} className="text-muted hover:text-foreground">
-                  #{t}
-                </Link>
-              ))}
-            </div>
-          </div>
-        )}
-      </div>
-    );
+    [categories, tags] = await Promise.all([getCategories(), getTags()]);
   } catch {
     return null; // a lista principal já mostra o erro
   }
+  return (
+    <div className="space-y-8 text-sm">
+      {categories.length > 0 && (
+        <div>
+          <h3 className="mb-2 font-semibold">Categorias</h3>
+          <ul className="space-y-1">
+            {categories.map((c) => (
+              <li key={c.slug}>
+                <Link href={`/posts?category=${c.slug}`} className="text-muted hover:text-foreground">
+                  {c.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {tags.length > 0 && (
+        <div>
+          <h3 className="mb-2 font-semibold">Tags</h3>
+          <div className="flex flex-wrap gap-2">
+            {tags.map((t) => (
+              <Link key={t} href={`/posts?tag=${t}`} className="text-muted hover:text-foreground">
+                #{t}
+              </Link>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
 }
 
 export default function PostsPage({ searchParams }: { searchParams: SearchParams }) {

@@ -1,8 +1,19 @@
+import { Suspense } from "react";
+import AdminNav, { AdminNavView } from "@/components/admin/AdminNav";
+import { logoutAction } from "../login/actions";
+
 export default function AdminLayout({ children }: LayoutProps<"/admin">) {
   return (
-    <div>
-      <div className="mb-6 rounded-lg border border-amber-300 bg-amber-50 px-4 py-2 text-xs text-amber-900 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-200">
-        Área admin ainda sem login. A autenticação JWT entra no próximo passo do backend.
+    <div data-wide>
+      <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
+        <Suspense fallback={<AdminNavView pathname="" />}>
+          <AdminNav />
+        </Suspense>
+        <form action={logoutAction}>
+          <button type="submit" className="text-sm text-muted hover:text-foreground">
+            Sair
+          </button>
+        </form>
       </div>
       {children}
     </div>

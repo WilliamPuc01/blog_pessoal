@@ -16,6 +16,7 @@ public record PostResponseDTO(
         String content,
         String coverImage,
         PostStatus status,
+        boolean featured,
         AuthorDTO author,
         Category category,
         List<String> tags,
@@ -25,7 +26,7 @@ public record PostResponseDTO(
 ) {
     public PostResponseDTO(Post p) {
         this(p.getId(), p.getTitle(), p.getSlug(), p.getSummary(), p.getContent(),
-                p.getCoverImage(), p.getStatus(),
+                p.getCoverImage(), p.getStatus(), p.isFeatured(),
                 p.getAuthor() != null ? new AuthorDTO(p.getAuthor()) : null,
                 p.getCategory(), p.getTags(), p.getPublishedAt(), p.getCreatedAt(), p.getUpdatedAt());
     }

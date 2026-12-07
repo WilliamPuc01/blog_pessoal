@@ -1,5 +1,6 @@
 package blog.Blog_backend.controller;
 
+import blog.Blog_backend.dto.AdjacentPostsDTO;
 import blog.Blog_backend.dto.PageResponseDTO;
 import blog.Blog_backend.dto.PostResponseDTO;
 import blog.Blog_backend.dto.PostSummaryDTO;
@@ -18,14 +19,21 @@ public class PostController {
         this.postService = postService;
     }
 
-    // GET /api/posts?page=0&size=10&category=java&tag=spring
+    // GET /api/posts?page=0&size=10&category=java&tag=spring&featured=true
     @GetMapping
     public ResponseEntity<PageResponseDTO<PostSummaryDTO>> listar(
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size,
             @RequestParam(required = false) String category,
-            @RequestParam(required = false) String tag) {
-        return ResponseEntity.ok(postService.listarPublicados(page, size, category, tag));
+            @RequestParam(required = false) String tag,
+            @RequestParam(defaultValue = "false") boolean featured) {
+        return ResponseEntity.ok(postService.listarPublicados(page, size, category, tag, featured));
+    }
+
+    // GET /api/posts/{slug}/adjacent -> { previous, next } (pela data de publicação)
+    @GetMapping("/{slug}/adjacent")
+    public ResponseEntity<AdjacentPostsDTO> adjacentes(@PathVariable String slug) {
+        return ResponseEntity.ok(postService.buscarAdjacentes(slug));
     }
 
     @GetMapping("/{slug}")

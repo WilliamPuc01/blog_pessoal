@@ -17,7 +17,7 @@ export default function Pagination({ page, totalPages, query }: Props) {
     return `/posts${s ? `?${s}` : ""}`;
   };
 
-  const btn = "rounded-lg border border-border px-3 py-1.5 text-sm";
+  const btn = "rounded-lg border border-border bg-surface px-3 py-1.5 text-sm";
   return (
     <nav className="mt-8 flex items-center justify-between">
       {page > 0 ? <Link href={href(page - 1)} className={btn}>← Anterior</Link> : <span />}

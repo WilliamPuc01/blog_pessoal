@@ -5,7 +5,7 @@ target/
 !**/src/test/**/target/
 
 
-src/main/resources/application.properties
+.env
 
 ### STS ###
 .apt_generated
@@ -34,3 +34,6 @@ build/
 
 ### VS Code ###
 .vscode/
+
+# Imagens enviadas pelo admin (storage local)
+uploads/

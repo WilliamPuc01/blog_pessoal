@@ -9,6 +9,7 @@ import blog.Blog_backend.entities.enums.Role;
 import blog.Blog_backend.exceptions.ConflictException;
 import blog.Blog_backend.exceptions.ResourceNotFoundException;
 import blog.Blog_backend.repository.UserRepository;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.Date;
@@ -19,21 +20,23 @@ import java.util.stream.Collectors;
 public class UserService {
 
     private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
 
-    public UserService(UserRepository userRepository) {
+    public UserService(UserRepository userRepository, PasswordEncoder passwordEncoder) {
         this.userRepository = userRepository;
+        this.passwordEncoder = passwordEncoder;
     }
 
     public UserResponseDTO salvar(UserRequestDTO dto) {
-        if (userRepository.existsByEmail(dto.getEmail())) {
+        String email = dto.getEmail().trim().toLowerCase();
+        if (userRepository.existsByEmail(email)) {
             throw new ConflictException("E-mail já cadastrado");
         }
 
         User user = new User();
         user.setName(dto.getName());
-        user.setEmail(dto.getEmail());
-        // Em um ambiente de produção, utilize PasswordEncoder (ex: BCrypt) antes de salvar
-        user.setPasswordHash(dto.getPassword());
+        user.setEmail(email);
+        user.setPasswordHash(passwordEncoder.encode(dto.getPassword()));
         user.setRole(dto.getRole() != null ? dto.getRole() : Role.ADMIN);
         user.setCreatedAt(new Date());
 

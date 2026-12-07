@@ -7,6 +7,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.mongodb.repository.MongoRepository;
 import org.springframework.stereotype.Repository;
 
+import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 
@@ -24,7 +25,15 @@ public interface PostRepository extends MongoRepository<Post, String> {
 
     Page<Post> findByStatus(PostStatus status, Pageable pageable);
 
+    // Destaques da home (vários posts podem estar em destaque)
+    Page<Post> findByStatusAndFeaturedTrue(PostStatus status, Pageable pageable);
+
     Page<Post> findByStatusAndCategorySlug(PostStatus status, String categorySlug, Pageable pageable);
 
     Page<Post> findByStatusAndTagsContaining(PostStatus status, String tag, Pageable pageable);
+
+    // Navegação anterior/próximo (pela data de publicação)
+    Optional<Post> findFirstByStatusAndPublishedAtLessThanOrderByPublishedAtDesc(PostStatus status, Date publishedAt);
+
+    Optional<Post> findFirstByStatusAndPublishedAtGreaterThanOrderByPublishedAtAsc(PostStatus status, Date publishedAt);
 }

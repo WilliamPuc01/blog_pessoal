@@ -1,27 +1,47 @@
 import Link from "next/link";
+import { Suspense } from "react";
+import { getCategories } from "@/lib/api";
+import CategoriesMenu from "./CategoriesMenu";
+import ThemeToggle from "./ThemeToggle";
 
-const links = [
-  { href: "/", label: "Início" },
-  { href: "/posts", label: "Posts" },
-  { href: "/admin", label: "Admin" },
-];
+const linkClass = "text-muted hover:text-accent-text";
+
+/** Buscadas a cada requisição: categoria nova (com post publicado) aparece sem mexer no código. */
+async function NavCategories() {
+  let categories;
+  try {
+    categories = await getCategories();
+  } catch {
+    return null; // API fora do ar: a navbar continua funcionando sem o menu
+  }
+  if (!categories.length) return null;
+  return <CategoriesMenu categories={categories} />;
+}
 
 export default function Header() {
   return (
-    <header className="border-b border-border">
-      <nav className="mx-auto flex max-w-4xl items-center justify-between px-4 py-4">
+    <header className="sticky top-0 z-40 border-b border-border bg-header backdrop-blur-sm">
+      <nav className="mx-auto flex max-w-4xl items-center justify-between px-4 py-3">
         <Link href="/" className="font-semibold tracking-tight">
-          William<span className="text-accent">.dev</span>
+          William<span className="text-accent-text">.dev</span>
         </Link>
-        <ul className="flex gap-5 text-sm">
-          {links.map((l) => (
-            <li key={l.href}>
-              <Link href={l.href} className="text-muted transition-colors hover:text-foreground">
-                {l.label}
-              </Link>
+        <div className="flex items-center gap-3 sm:gap-5">
+          <ul className="flex items-center gap-4 text-sm sm:gap-5">
+            <li>
+              <Link href="/" className={linkClass}>Início</Link>
             </li>
-          ))}
-        </ul>
+            <li>
+              <Link href="/posts" className={linkClass}>Posts</Link>
+            </li>
+            <Suspense fallback={null}>
+              <NavCategories />
+            </Suspense>
+            <li>
+              <Link href="/about" className={linkClass}>Sobre</Link>
+            </li>
+          </ul>
+          <ThemeToggle />
+        </div>
       </nav>
     </header>
   );

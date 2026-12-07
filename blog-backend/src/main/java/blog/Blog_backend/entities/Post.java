@@ -31,6 +31,9 @@ public class Post implements Serializable {
     private String coverImage;
     private PostStatus status;
 
+    // Post em destaque no hero da home
+    private boolean featured;
+
     // Referência para a coleção 'users' conforme o diagrama
     @DocumentReference
     private User author;
@@ -43,6 +46,8 @@ public class Post implements Serializable {
     private Date publishedAt;
     private Date createdAt;
     private Date updatedAt;
+    // Quando o aviso do post foi enviado à newsletter (null = nunca); evita reenviar ao editar
+    private Date newsletterSentAt;
 
     public Post() {
     }
@@ -122,6 +127,14 @@ public class Post implements Serializable {
         this.status = status;
     }
 
+    public boolean isFeatured() {
+        return featured;
+    }
+
+    public void setFeatured(boolean featured) {
+        this.featured = featured;
+    }
+
     public User getAuthor() {
         return author;
     }
@@ -181,5 +194,13 @@ public class Post implements Serializable {
     @Override
     public int hashCode() {
         return Objects.hash(id);
+    }
+
+    public Date getNewsletterSentAt() {
+        return newsletterSentAt;
+    }
+
+    public void setNewsletterSentAt(Date newsletterSentAt) {
+        this.newsletterSentAt = newsletterSentAt;
     }
 }
