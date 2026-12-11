@@ -29,6 +29,18 @@ public record ProfileDTO(
             String url,
             @Size(max = 40) String icon
     ) {
+        private static final java.util.regex.Pattern EMAIL = java.util.regex.Pattern.compile("^[^\\s@:/]+@[^\\s@:/]+\\.[^\\s@:/]+$");
+
+        /** Roda na desserialização, antes da validação: um e-mail puro vira "mailto:<e-mail>". */
+        public LinkDTO {
+            url = normalizeUrl(url);
+        }
+
+        static String normalizeUrl(String url) {
+            if (url == null) return null;
+            String trimmed = url.trim();
+            return EMAIL.matcher(trimmed).matches() ? "mailto:" + trimmed : url;
+        }
     }
 
     public record StackItemDTO(

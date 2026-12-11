@@ -170,12 +170,23 @@ export interface ProfileFormState {
   fieldErrors?: Record<string, string>;
 }
 
+const EMAIL_RE = /^[^\s@:/]+@[^\s@:/]+\.[^\s@:/]+$/;
+
+/** Um e-mail puro vira "mailto:<e-mail>" (o backend só aceita http(s):// ou mailto:). */
+function normalizeLinkUrl(url: string): string {
+  const trimmed = url.trim();
+  return EMAIL_RE.test(trimmed) ? `mailto:${trimmed}` : url;
+}
+
 export async function saveProfileAction(_prev: ProfileFormState, formData: FormData): Promise<ProfileFormState> {
   let profile: Profile;
   try {
     profile = JSON.parse(String(formData.get("profile") ?? ""));
   } catch {
     return { message: "Dados inválidos." };
+  }
+  if (Array.isArray(profile.links)) {
+    profile = { ...profile, links: profile.links.map((l) => ({ ...l, url: normalizeLinkUrl(String(l.url ?? "")) })) };
   }
   try {
     await adminSaveProfile(profile);

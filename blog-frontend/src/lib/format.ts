@@ -60,3 +60,16 @@ export function fromBrasiliaInput(local: string): string | undefined {
   const d = new Date(`${local}:00-03:00`);
   return Number.isNaN(d.getTime()) ? undefined : d.toISOString();
 }
+
+/** Iniciais exibidas no lugar da foto: as cadastradas no admin ou as 2 primeiras do nome. */
+export function profileInitials(profile: { name: string; initials: string | null }): string {
+  return (
+    profile.initials ||
+    profile.name
+      .split(/\s+/)
+      .map((w) => w[0])
+      .slice(0, 2)
+      .join("")
+      .toUpperCase()
+  );
+}

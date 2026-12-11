@@ -7,7 +7,7 @@ const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: { default: "Blog do William", template: "%s · Blog do William" },
+  title: { default: "Nakao.dev", template: "%s · Nakao.dev" },
   description: "Estudos, projetos e anotações sobre desenvolvimento de software.",
 };
 

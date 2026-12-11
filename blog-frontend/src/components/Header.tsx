@@ -21,9 +21,9 @@ async function NavCategories() {
 export default function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-header backdrop-blur-sm">
-      <nav className="mx-auto flex max-w-4xl items-center justify-between px-4 py-3">
-        <Link href="/" className="font-semibold tracking-tight">
-          William<span className="text-accent-text">.dev</span>
+      <nav className="mx-auto flex max-w-4xl items-center justify-between gap-6 px-4 py-3">
+        <Link href="/" className="shrink-0 font-semibold tracking-tight">
+          Nakao<span className="text-accent-text">.dev</span>
         </Link>
         <div className="flex items-center gap-3 sm:gap-5">
           <ul className="flex items-center gap-4 text-sm sm:gap-5">

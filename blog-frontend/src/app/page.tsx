@@ -3,6 +3,7 @@ import { AuthorsSkeleton, FeaturedSkeleton, RecentSkeleton } from "@/components/
 import AuthorsSection from "@/components/home/AuthorsSection";
 import CategoryFilter, { CategoryFilterSkeleton } from "@/components/home/CategoryFilter";
 import FeaturedSection from "@/components/home/FeaturedSection";
+import HomeHero from "@/components/home/HomeHero";
 import NewsletterForm from "@/components/home/NewsletterForm";
 import RecentSection from "@/components/home/RecentSection";
 import ViewToggle from "@/components/home/ViewToggle";
@@ -29,12 +30,7 @@ async function RecentArticlesArea({ searchParams }: { searchParams: SearchParams
 export default function Home({ searchParams }: { searchParams: SearchParams }) {
   return (
     <div className="space-y-14">
-      <section>
-        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Olá, eu sou o William</h1>
-        <p className="mt-3 max-w-2xl text-muted">
-          Eu sou engenheiro de software. Aqui eu registro estudos, projetos e o que venho aprendendo.
-        </p>
-      </section>
+      <HomeHero />
 
       {/* Some sozinha quando não há destaques */}
       <Suspense fallback={<FeaturedSkeleton />}>
